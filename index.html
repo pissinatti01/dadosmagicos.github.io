@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dados Mágicos — Aluguel de Jogos de Tabuleiro</title>
+  <meta name="description" content="A loja de aluguel de board games mais hypada do Brasil! Confira nosso catálogo completo de jogos de tabuleiro, cartas e RPG para alugar." />
+  <link rel="icon" type="image/jpeg" href="Logomago.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Cabeçalho -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Dados Mágicos - Início">
+        <span class="brand-logo-wrap">
+          <img src="Logomago.jpeg" alt="Logo Dados Mágicos" class="brand-logo" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">Dados Mágicos</span>
+          <span class="brand-sub">Locadora de Board Games</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#carrossel" class="nav-link">Destaques</a>
+        <a href="#catalogo" class="nav-link">Catálogo Completo</a>
+        <a href="#sobre" class="nav-link">Sobre a Loja</a>
+        <a href="#rodape" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn account-btn" id="auth-btn" aria-label="Minha conta e cadastro">
+          <span class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="auth-status-dot" id="auth-status-dot" title="Status da conta"></span>
+          </span>
+          <span class="account-label-wrap">
+            <span class="account-label-top" id="account-label-top">Conta</span>
+            <span class="account-label-main" id="account-label-main">Entrar / Cadastrar</span>
+          </span>
+        </button>
+
+        <button type="button" class="icon-btn cart-btn" id="cart-btn" aria-label="Abrir carrinho de aluguel">
+          <span class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="cart-count">0</span>
+          </span>
+          <span class="cart-btn-text">Carrinho</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PRIMEIRA PARTE: Carrossel de Destaques -->
+    <section id="carrossel" class="hero-section" aria-label="Destaques em Carrossel">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <div class="carousel-wrapper" id="hero-carousel">
+          <div class="carousel-track" id="carousel-track" role="region" aria-roledescription="carrossel" aria-label="Jogos em destaque">
+            <!-- Slides renderizados via JS -->
+          </div>
+
+          <button type="button" class="carousel-arrow prev" id="carousel-prev" aria-label="Jogo anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="carousel-arrow next" id="carousel-next" aria-label="Próximo jogo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Selecionar destaque"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGUNDA PARTE: Catálogo Completo de Todos os Jogos -->
+    <section id="catalogo" class="catalog-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-eyebrow">Acervo Oficial Dados Mágicos</span>
+          <h2 class="section-title">Catálogo Completo de Jogos</h2>
+          <p class="section-subtitle">
+            Clique em qualquer jogo para ver fotos, vídeo demonstrativo, regras resumidas e escolher seu plano de aluguel.
+          </p>
+        </div>
+
+        <!-- Barra de Busca e Filtros -->
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="catalog-search" placeholder="Buscar jogo (ex: Exploding Kittens, Blefe, 6 jogadores...)" aria-label="Buscar no catálogo" />
+          </div>
+
+          <div class="toolbar-selects">
+            <select id="player-filter" aria-label="Filtrar por número de jogadores">
+              <option value="all">Todos os jogadores</option>
+              <option value="2">Aceita 2 jogadores</option>
+              <option value="3-5">Grupos de 3 a 5</option>
+              <option value="6+">Galera (6+ jogadores)</option>
+            </select>
+
+            <select id="sort-filter" aria-label="Ordenar catálogo">
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor preço (diária)</option>
+              <option value="price-desc">Maior preço (diária)</option>
+              <option value="duration-asc">Partidas mais rápidas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="Filtrar por categoria">
+          <!-- Categorias renderizadas via JS -->
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalog-count">Carregando acervo...</span>
+          <span class="catalog-tip">Dica: ao criar sua conta no cabeçalho, seu carrinho e favoritos ficam salvos com segurança.</span>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Cards renderizados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TERCEIRA PARTE: Um pouco sobre o dono e a loja -->
+    <section id="sobre" class="about-section">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-media">
+            <div class="owner-frame">
+              <img src="Logomago.jpeg" alt="Mago da Dados Mágicos - Identidade da Loja" class="owner-photo" />
+              <div class="owner-badge">
+                <span class="owner-badge-title">O Mago por trás do Balcão</span>
+                <span class="owner-badge-sub">Curadoria pessoal de cada caixa</span>
+              </div>
+            </div>
+            <div class="pedestal-mini">
+              <img src="Pilar principal.jpeg" alt="Pilar arcano Dados Mágicos" />
+              <span>Acervo Conferido &amp; Higienizado</span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="section-eyebrow">Nossa História</span>
+            <h2 class="section-title">Um pouco sobre o dono e a loja</h2>
+            <p class="about-lead">
+              A <strong>Dados Mágicos</strong> nasceu de uma paixão antiga: transformar noites comuns em mesas cheias de risadas, estratégia, blefe e histórias inesquecíveis.
+            </p>
+            <p>
+              Como jogador apaixonado e colecionador, eu via sempre o mesmo dilema entre amigos: jogos incríveis custam caro e muitas vezes ficam parados na estante depois de algumas partidas. Foi aí que decidi abrir as portas da nossa taverna de aluguel — para que você possa experimentar os títulos mais hypados do Brasil pagando uma fração do preço de compra, com todo o cuidado de quem ama cada carta e cada dado.
+            </p>
+            <p>
+              Aqui, cada jogo passa por uma revisão manual antes e depois de cada aluguel: cartas protegidas com sleeves, peças conferidas uma a uma e suporte rápido caso surja qualquer dúvida de regra no meio da partida.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <div class="pillar-icon">🛡️</div>
+                <div>
+                  <h3>Caixas Conferidas</h3>
+                  <p>Componentes contados e protegidos antes de chegar na sua mesa.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon">✨</div>
+                <div>
+                  <h3>Higienização Completa</h3>
+                  <p>Limpeza cuidadosa após cada devolução para jogos sempre impecáveis.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon">🎲</div>
+                <div>
+                  <h3>Planos Sob Medida</h3>
+                  <p>Alugue por diária, fim de semana inteiro ou semana completa.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon">⚡</div>
+                <div>
+                  <h3>Retirada ou Delivery</h3>
+                  <p>Combine a retirada rápida ou receba diretamente para a sua jogatina.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUARTA PARTE: Rodapé -->
+  <footer id="rodape" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand footer-brand-row">
+          <span class="brand-logo-wrap">
+            <img src="Logomago.jpeg" alt="Logo Dados Mágicos" class="brand-logo" />
+          </span>
+          <span class="brand-text-wrap">
+            <span class="brand-name">Dados Mágicos</span>
+            <span class="brand-sub">A loja de board games mais hypada do Brasil</span>
+          </span>
+        </div>
+        <p class="footer-desc">
+          Aluguel descomplicado de jogos de tabuleiro, cartas e mistério para animar festas, encontros em família e madrugadas com os amigos.
+        </p>
+        <div class="security-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>Conta e banco de dados protegidos por cliente</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contato &amp; Atendimento</h3>
+        <ul class="footer-contact-list">
+          <li>
+            <strong>Telefone / WhatsApp:</strong>
+            <a href="tel:+5511999999999">(11) 99999-9999</a>
+          </li>
+          <li>
+            <strong>E-mail:</strong>
+            <a href="mailto:contato@dadosmagicos.com.br">contato@dadosmagicos.com.br</a>
+          </li>
+          <li>
+            <strong>Endereço / Retirada:</strong>
+            <span>Rua dos Tabuleiros, 42 — Centro (atualize com seu endereço)</span>
+          </li>
+          <li>
+            <strong>Horário de Funcionamento:</strong>
+            <span>Terça a Domingo, das 13h às 22h</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegação</h3>
+        <ul class="footer-links">
+          <li><a href="#carrossel">Destaques do Carrossel</a></li>
+          <li><a href="#catalogo">Catálogo Completo</a></li>
+          <li><a href="#sobre">Sobre o Dono e a Loja</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-account-link">Cadastro / Minha Conta</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-cart-link">Meu Carrinho de Aluguel</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Redes &amp; Regras</h3>
+        <ul class="footer-links">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram @dadosmagicos</a></li>
+          <li><a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer">Atendimento no WhatsApp</a></li>
+          <li><span>Documento com foto na primeira retirada</span></li>
+          <li><span>Check-list de componentes na entrega e devolução</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="current-year">2026</span> Dados Mágicos. Todos os direitos reservados.</span>
+        <span>Aluguel de Jogos de Tabuleiro • Feito com magia e dados críticos</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL ESTILO SHEIN: Detalhes do Jogo (Fotos, Vídeo, Explicação, Seleção e Carrinho) -->
+  <div class="modal-backdrop" id="product-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-game-title">
+    <div class="modal-dialog product-modal-dialog">
+      <button type="button" class="modal-close" id="product-modal-close" aria-label="Fechar detalhes do jogo">×</button>
+
+      <div class="shein-layout">
+        <!-- Coluna Esquerda: Galeria de Fotos e Vídeo -->
+        <div class="shein-gallery">
+          <div class="shein-thumbs" id="modal-thumbs" role="listbox" aria-label="Mídias do jogo">
+            <!-- Miniaturas geradas via JS -->
+          </div>
+          <div class="shein-stage" id="modal-stage">
+            <!-- Imagem ou player de vídeo renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Seleção, Preço e Texto Explicativo -->
+        <div class="shein-info">
+          <div class="shein-breadcrumb" id="modal-breadcrumb">Catálogo &gt; Jogo</div>
+          <div class="shein-title-row">
+            <h2 id="modal-game-title">Nome do Jogo</h2>
+            <button type="button" class="fav-toggle-btn" id="modal-fav-btn" aria-label="Salvar nos favoritos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+          <p class="shein-publisher" id="modal-publisher"></p>
+
+          <div class="shein-rating-row">
+            <span class="stars" id="modal-stars">★★★★★</span>
+            <span class="rating-score" id="modal-rating">4.9</span>
+            <span class="rating-count" id="modal-rentals">(120 aluguéis)</span>
+          </div>
+
+          <div class="shein-price-box">
+            <div class="shein-price-main">
+              <span class="price-current" id="modal-price">R$ 0,00</span>
+              <span class="price-plan-tag" id="modal-price-tag">por diária</span>
+            </div>
+            <p class="shein-price-note" id="modal-return-note">Escolha a data de retirada para calcular a devolução.</p>
+          </div>
+
+          <div class="shein-specs" id="modal-specs">
+            <!-- Chips de jogadores, tempo, idade, dificuldade -->
+          </div>
+
+          <!-- Seletores estilo Shein -->
+          <div class="shein-selector-group">
+            <label class="selector-label">1. Período do Aluguel:</label>
+            <div class="chip-options" id="modal-plan-options">
+              <!-- Opções de plano -->
+            </div>
+          </div>
+
+          <div class="shein-selector-group">
+            <label class="selector-label">2. Kit de Proteção / Extras:</label>
+            <div class="chip-options" id="modal-addon-options">
+              <!-- Opções de adicional -->
+            </div>
+          </div>
+
+          <div class="shein-selector-row">
+            <div class="shein-selector-group">
+              <label class="selector-label" for="modal-start-date">3. Data de Retirada:</label>
+              <input type="date" id="modal-start-date" class="date-input" />
+            </div>
+
+            <div class="shein-selector-group">
+              <label class="selector-label">4. Quantidade:</label>
+              <div class="qty-stepper">
+                <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
+                <span id="qty-value">1</span>
+                <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shein-cta-row">
+            <button type="button" class="btn btn-primary btn-add-cart" id="modal-add-cart">
+              Adicionar ao Carrinho
+            </button>
+            <button type="button" class="btn btn-gold" id="modal-rent-now">
+              Alugar Agora
+            </button>
+          </div>
+
+          <!-- Explicação detalhada do jogo -->
+          <div class="shein-tabs">
+            <div class="shein-tab-buttons" role="tablist">
+              <button type="button" class="shein-tab-btn active" data-tab="about">Sobre o Jogo</button>
+              <button type="button" class="shein-tab-btn" data-tab="rules">Como Jogar</button>
+              <button type="button" class="shein-tab-btn" data-tab="box">O que vem na Caixa</button>
+            </div>
+            <div class="shein-tab-panel" id="modal-tab-content">
+              <!-- Conteúdo dinâmico -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CADASTRO / LOGIN / CONTA DO CLIENTE -->
+  <div class="modal-backdrop" id="auth-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog auth-modal-dialog">
+      <button type="button" class="modal-close" id="auth-modal-close" aria-label="Fechar janela de conta">×</button>
+
+      <div class="auth-header">
+        <img src="Logomago.jpeg" alt="Dados Mágicos" class="auth-logo" />
+        <div>
+          <h2 id="auth-modal-title">Área do Cliente</h2>
+          <p class="auth-db-badge" id="auth-db-badge">Verificando conexão segura...</p>
+        </div>
+      </div>
+
+      <!-- Visão Deslogado: Login & Cadastro -->
+      <div id="auth-logged-out-view">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Criar Cadastro</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-field">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" required autocomplete="email" placeholder="seuemail@exemplo.com" />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Senha</label>
+            <input type="password" id="login-password" required minlength="6" autocomplete="current-password" placeholder="Sua senha" />
+          </div>
+          <p class="form-error" id="login-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">Entrar na Minha Conta</button>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden>
+          <div class="form-field">
+            <label for="reg-name">Nome Completo</label>
+            <input type="text" id="reg-name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Ex: Maria Silva" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="reg-email">E-mail</label>
+              <input type="email" id="reg-email" required maxlength="120" autocomplete="email" placeholder="maria@email.com" />
+            </div>
+            <div class="form-field">
+              <label for="reg-phone">WhatsApp / Telefone</label>
+              <input type="tel" id="reg-phone" required minlength="8" maxlength="25" autocomplete="tel" placeholder="(11) 99999-9999" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="reg-neighborhood">Bairro / Cidade (para entrega ou retirada)</label>
+            <input type="text" id="reg-neighborhood" maxlength="100" placeholder="Ex: Centro — São Paulo" />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Criar Senha (mín. 6 caracteres)</label>
+            <input type="password" id="reg-password" required minlength="6" maxlength="128" autocomplete="new-password" placeholder="••••••••" />
+          </div>
+          <p class="form-error" id="register-error" hidden></p>
+          <button type="submit" class="btn btn-gold btn-full">Cadastrar e Criar Meu Banco Privado</button>
+        </form>
+
+        <div class="auth-divider"><span>ou</span></div>
+        <button type="button" class="btn btn-google btn-full" id="google-auth-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/></svg>
+          <span>Continuar com Google</span>
+        </button>
+        <p class="auth-security-note">
+          Seus dados pessoais, carrinho e histórico ficam isolados exclusivamente no seu usuário autenticado.
+        </p>
+      </div>
+
+      <!-- Visão Logado: Perfil, Pedidos e Favoritos -->
+      <div id="auth-logged-in-view" hidden>
+        <div class="user-summary-banner">
+          <div>
+            <strong id="profile-summary-name">Cliente</strong>
+            <span id="profile-summary-email">email@exemplo.com</span>
+          </div>
+          <span class="uid-pill" id="profile-uid-pill" title="Identificador exclusivo no banco">ID protegido</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-account-tab="profile">Meus Dados</button>
+          <button type="button" class="auth-tab" data-account-tab="orders">Meus Aluguéis</button>
+          <button type="button" class="auth-tab" data-account-tab="favorites">Favoritos</button>
+        </div>
+
+        <div id="account-tab-profile">
+          <form id="profile-form" class="auth-form">
+            <div class="form-field">
+              <label for="prof-name">Nome Completo</label>
+              <input type="text" id="prof-name" required minlength="2" maxlength="80" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="prof-phone">WhatsApp / Telefone</label>
+                <input type="tel" id="prof-phone" maxlength="25" placeholder="(11) 99999-9999" />
+              </div>
+              <div class="form-field">
+                <label for="prof-neighborhood">Bairro / Cidade</label>
+                <input type="text" id="prof-neighborhood" maxlength="100" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Salvar Alterações</button>
+          </form>
+        </div>
+
+        <div id="account-tab-orders" hidden>
+          <div id="orders-list" class="orders-list">
+            <!-- Pedidos do cliente -->
+          </div>
+        </div>
+
+        <div id="account-tab-favorites" hidden>
+          <div id="favorites-list" class="favorites-list">
+            <!-- Jogos favoritos -->
+          </div>
+        </div>
+
+        <div class="account-footer-actions">
+          <button type="button" class="btn btn-ghost" id="logout-btn">Sair da Conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA DO CARRINHO (Persistente no Banco de Dados por Cliente) -->
+  <div class="drawer-backdrop" id="cart-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <aside class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <h2 id="cart-drawer-title">Seu Carrinho de Aluguel</h2>
+          <p class="cart-owner-status" id="cart-owner-status">Modo visitante</p>
+        </div>
+        <button type="button" class="modal-close" id="cart-close-btn" aria-label="Fechar carrinho">×</button>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <!-- Itens do carrinho -->
+      </div>
+
+      <div class="cart-checkout-area" id="cart-checkout-area">
+        <div class="checkout-options">
+          <label class="selector-label">Forma de Recebimento:</label>
+          <div class="delivery-toggle">
+            <label class="radio-card">
+              <input type="radio" name="deliveryMethod" value="retirada" checked />
+              <span>Retirar na Loja <strong>Grátis</strong></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="deliveryMethod" value="entrega" />
+              <span>Delivery Local <strong>+R$ 12,00</strong></span>
+            </label>
+          </div>
+          <input type="text" id="checkout-address-note" class="checkout-note-input" maxlength="200" placeholder="Endereço completo ou horário previsto de retirada" />
+        </div>
+
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal dos Jogos</span>
+            <span id="cart-subtotal">R$ 0,00</span>
+          </div>
+          <div class="total-row">
+            <span>Entrega</span>
+            <span id="cart-delivery-fee">Grátis</span>
+          </div>
+          <div class="total-row total-grand">
+            <span>Total Estimado</span>
+            <span id="cart-total">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-gold btn-full" id="checkout-submit-btn">
+          Finalizar Reserva no Meu Banco
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

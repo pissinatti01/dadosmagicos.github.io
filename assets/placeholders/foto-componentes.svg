@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#14304a"/>
+      <stop offset="100%" stop-color="#07111a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d27a"/>
+      <stop offset="50%" stop-color="#c9973e"/>
+      <stop offset="100%" stop-color="#8a601d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="360" r="245" fill="none" stroke="url(#gold)" stroke-width="3" stroke-dasharray="10 8" opacity="0.55"/>
+  <circle cx="400" cy="360" r="215" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.35"/>
+  <!-- Stylized cards & tokens -->
+  <g transform="translate(245 215) rotate(-10)">
+    <rect x="0" y="0" width="145" height="205" rx="14" fill="#10253a" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="14" y="14" width="117" height="177" rx="8" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="72.5" cy="102.5" r="28" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <polygon points="72.5,82 90,115 55,115" fill="#38bdf8" fill-opacity="0.7"/>
+  </g>
+  <g transform="translate(365 200) rotate(8)">
+    <rect x="0" y="0" width="145" height="205" rx="14" fill="#16324d" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="14" y="14" width="117" height="177" rx="8" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.5"/>
+    <polygon points="72.5,72 95,102.5 72.5,133 50,102.5" fill="url(#gold)" fill-opacity="0.8"/>
+  </g>
+  <!-- Dice -->
+  <g transform="translate(465 390)">
+    <polygon points="45,0 90,26 90,78 45,104 0,78 0,26" fill="#1e3a5f" stroke="url(#gold)" stroke-width="3.5"/>
+    <polyline points="0,26 45,52 90,26" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <line x1="45" y1="52" x2="45" y2="104" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle cx="45" cy="26" r="5" fill="#f3d27a"/>
+    <circle cx="24" cy="64" r="4.5" fill="#38bdf8"/>
+    <circle cx="67" cy="64" r="4.5" fill="#38bdf8"/>
+  </g>
+  <rect x="140" y="595" width="520" height="106" rx="16" fill="#091622" fill-opacity="0.9" stroke="url(#gold)" stroke-width="2"/>
+  <text x="400" y="640" text-anchor="middle" fill="#f3d27a" font-family="Georgia, serif" font-size="25" font-weight="bold">FOTO GENÉRICA — COMPONENTES</text>
+  <text x="400" y="676" text-anchor="middle" fill="#9fb8ce" font-family="sans-serif" font-size="18">Substitua pela foto real das cartas, dados e peças</text>
+</svg>

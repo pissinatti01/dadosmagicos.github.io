@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#19334d"/>
+      <stop offset="100%" stop-color="#07111a"/>
+    </radialGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d27a"/>
+      <stop offset="50%" stop-color="#c9973e"/>
+      <stop offset="100%" stop-color="#8a601d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg2)"/>
+  <!-- Board game tabletop view -->
+  <g transform="translate(150 140)">
+    <rect x="0" y="0" width="500" height="360" rx="22" fill="#0d1e2e" stroke="url(#gold2)" stroke-width="5"/>
+    <rect x="24" y="24" width="452" height="312" rx="14" fill="#132c44" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- Hex grid pattern -->
+    <polygon points="250,70 310,105 310,175 250,210 190,175 190,105" fill="#1b3e5e" stroke="url(#gold2)" stroke-width="2.5"/>
+    <polygon points="130,140 190,175 190,245 130,280 70,245 70,175" fill="#163450" stroke="url(#gold2)" stroke-opacity="0.7" stroke-width="2"/>
+    <polygon points="370,140 430,175 430,245 370,280 310,245 310,175" fill="#163450" stroke="url(#gold2)" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="250" cy="140" r="18" fill="#38bdf8" fill-opacity="0.75"/>
+    <circle cx="130" cy="210" r="12" fill="#f3d27a" fill-opacity="0.85"/>
+    <circle cx="370" cy="210" r="12" fill="#a855f7" fill-opacity="0.8"/>
+  </g>
+  <rect x="140" y="595" width="520" height="106" rx="16" fill="#091622" fill-opacity="0.9" stroke="url(#gold2)" stroke-width="2"/>
+  <text x="400" y="640" text-anchor="middle" fill="#f3d27a" font-family="Georgia, serif" font-size="25" font-weight="bold">FOTO GENÉRICA — JOGO NA MESA</text>
+  <text x="400" y="676" text-anchor="middle" fill="#9fb8ce" font-family="sans-serif" font-size="18">Substitua pela foto da partida montada na mesa</text>
+</svg>

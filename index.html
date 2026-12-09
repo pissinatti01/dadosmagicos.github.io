@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060e16" />
   <title>Dados Mágicos — Aluguel de Jogos de Tabuleiro</title>
   <meta name="description" content="A loja de aluguel de board games mais hypada do Brasil! Confira nosso catálogo completo de jogos de tabuleiro, cartas e RPG para alugar." />
   <link rel="icon" type="image/jpeg" href="Logomago.jpeg" />
@@ -10,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="magoheitor.jpeg">
 </head>
 <body>
   <!-- Toast Notification Container -->
@@ -154,7 +156,7 @@
         <div class="about-card">
           <div class="about-media">
             <div class="owner-frame">
-              <img src="Logomago.jpeg" alt="Mago da Dados Mágicos - Identidade da Loja" class="owner-photo" />
+              <img src="magoheitor.jpeg" alt="Mago da Dados Mágicos - Identidade da Loja" class="owner-photo" />
               <div class="owner-badge">
                 <span class="owner-badge-title">O Mago por trás do Balcão</span>
                 <span class="owner-badge-sub">Curadoria pessoal de cada caixa</span>
@@ -327,42 +329,11 @@
               <span class="price-current" id="modal-price">R$ 0,00</span>
               <span class="price-plan-tag" id="modal-price-tag">por diária</span>
             </div>
-            <p class="shein-price-note" id="modal-return-note">Escolha a data de retirada para calcular a devolução.</p>
+            <p class="shein-price-note" id="modal-return-note">Combine o período, a retirada ou a entrega direto no WhatsApp ao confirmar o carrinho.</p>
           </div>
 
           <div class="shein-specs" id="modal-specs">
             <!-- Chips de jogadores, tempo, idade, dificuldade -->
-          </div>
-
-          <!-- Seletores estilo Shein -->
-          <div class="shein-selector-group">
-            <label class="selector-label">1. Período do Aluguel:</label>
-            <div class="chip-options" id="modal-plan-options">
-              <!-- Opções de plano -->
-            </div>
-          </div>
-
-          <div class="shein-selector-group">
-            <label class="selector-label">2. Kit de Proteção / Extras:</label>
-            <div class="chip-options" id="modal-addon-options">
-              <!-- Opções de adicional -->
-            </div>
-          </div>
-
-          <div class="shein-selector-row">
-            <div class="shein-selector-group">
-              <label class="selector-label" for="modal-start-date">3. Data de Retirada:</label>
-              <input type="date" id="modal-start-date" class="date-input" />
-            </div>
-
-            <div class="shein-selector-group">
-              <label class="selector-label">4. Quantidade:</label>
-              <div class="qty-stepper">
-                <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
-                <span id="qty-value">1</span>
-                <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
-              </div>
-            </div>
           </div>
 
           <div class="shein-cta-row">
@@ -543,7 +514,7 @@
               <span>Delivery Local <strong>+R$ 12,00</strong></span>
             </label>
           </div>
-          <input type="text" id="checkout-address-note" class="checkout-note-input" maxlength="200" placeholder="Endereço completo ou horário previsto de retirada" />
+          <input type="text" id="checkout-address-note" class="checkout-note-input" maxlength="200" placeholder="Observação opcional (dias desejados, horário ou endereço)" />
         </div>
 
         <div class="cart-totals">
@@ -556,13 +527,13 @@
             <span id="cart-delivery-fee">Grátis</span>
           </div>
           <div class="total-row total-grand">
-            <span>Total Estimado</span>
+            <span>Total Estimado (Diária)</span>
             <span id="cart-total">R$ 0,00</span>
           </div>
         </div>
 
         <button type="button" class="btn btn-gold btn-full" id="checkout-submit-btn">
-          Finalizar Reserva no Meu Banco
+          Confirmar Carrinho no WhatsApp
         </button>
       </div>
     </aside>

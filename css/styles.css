@@ -787,8 +787,8 @@ a {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 1.35rem;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 1.15rem;
 }
 
 .game-card {
@@ -2161,9 +2161,18 @@ a {
 }
 
 @media (max-width: 760px) {
+  .header-inner {
+    min-height: 66px;
+  }
+
+  .brand-logo-wrap {
+    width: 42px;
+    height: 42px;
+  }
+
   .main-nav {
     position: fixed;
-    top: 76px;
+    top: 66px;
     left: 0;
     right: 0;
     background: rgba(6, 14, 22, 0.97);
@@ -2172,6 +2181,7 @@ a {
     padding: 1.2rem;
     gap: 0.9rem;
     display: none;
+    z-index: 950;
   }
 
   .main-nav.open {
@@ -2194,8 +2204,7 @@ a {
   .about-pillars,
   .footer-grid,
   .form-row-2,
-  .shein-cta-row,
-  .shein-selector-row {
+  .shein-cta-row {
     grid-template-columns: 1fr;
   }
 
@@ -2210,5 +2219,342 @@ a {
 
   .product-modal-dialog {
     padding: 1rem 1rem 1.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+
+  .toast-container {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.85rem;
+    max-width: none;
+  }
+
+  .hero-section {
+    padding: 1rem 0 1.8rem;
+  }
+
+  .carousel-slide {
+    gap: 1rem;
+    padding: 1.1rem 1rem 2.8rem;
+  }
+
+  .slide-image-frame {
+    width: min(230px, 68vw);
+  }
+
+  .carousel-arrow {
+    top: 128px;
+  }
+
+  .carousel-arrow.prev {
+    left: 8px;
+  }
+
+  .carousel-arrow.next {
+    right: 8px;
+  }
+
+  .slide-copy {
+    gap: 0.65rem;
+  }
+
+  .slide-title {
+    font-size: 1.55rem;
+  }
+
+  .slide-desc {
+    font-size: 0.88rem;
+  }
+
+  .slide-specs {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .spec-chip {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.55rem;
+  }
+
+  .slide-price-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .slide-price {
+    font-size: 1.45rem;
+  }
+
+  .slide-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .slide-actions .btn {
+    width: 100%;
+    padding: 0.7rem 1rem;
+  }
+
+  /* Catálogo compacto com boxes pequenas (2 colunas no celular) */
+  .catalog-section {
+    padding: 1.6rem 0 3rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.4rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .search-box {
+    flex: 1 1 100%;
+    padding: 0.58rem 0.85rem;
+  }
+
+  .toolbar-selects {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .toolbar-selects select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.58rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-pill {
+    flex-shrink: 0;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .catalog-meta {
+    font-size: 0.78rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .game-card {
+    border-radius: 12px;
+  }
+
+  .game-card:hover {
+    transform: none;
+  }
+
+  .card-tag {
+    top: 6px;
+    left: 6px;
+    font-size: 0.62rem;
+    padding: 0.18rem 0.45rem;
+  }
+
+  .card-fav-btn {
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-fav-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .card-media-pill {
+    left: 6px;
+    bottom: 6px;
+    font-size: 0.6rem;
+    padding: 0.16rem 0.38rem;
+  }
+
+  .card-placeholder-banner {
+    left: 6px;
+    right: 6px;
+    bottom: 30px;
+    padding: 0.24rem 0.35rem;
+    font-size: 0.62rem;
+  }
+
+  .game-card-body {
+    padding: 0.6rem 0.65rem 0.7rem;
+    gap: 0.32rem;
+  }
+
+  .card-category-line {
+    font-size: 0.62rem;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-subtitle {
+    display: none;
+  }
+
+  .card-specs-mini {
+    gap: 0.25rem;
+    font-size: 0.64rem;
+    padding-top: 0.2rem;
+  }
+
+  .card-specs-mini span {
+    padding: 0.12rem 0.34rem;
+  }
+
+  .card-footer-row {
+    margin-top: 0.3rem;
+    padding-top: 0.45rem;
+    gap: 0.3rem;
+  }
+
+  .card-price {
+    font-size: 0.94rem;
+  }
+
+  .card-price-sub {
+    font-size: 0.62rem;
+  }
+
+  .card-open-pill {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.46rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Modal Shein em tela cheia no celular */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .product-modal-dialog {
+    width: 100%;
+    max-height: 100dvh;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding: 0.85rem 0.9rem 1.5rem;
+  }
+
+  .auth-modal-dialog {
+    width: 100%;
+    max-height: 92dvh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding: 1.15rem 1rem 1.4rem;
+  }
+
+  .shein-layout {
+    gap: 1.1rem;
+  }
+
+  .shein-stage {
+    max-height: 50vh;
+  }
+
+  .thumb-item {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  .shein-tab-buttons {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shein-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  /* Sobre e Rodapé no celular */
+  .about-section {
+    padding: 0.5rem 0 3rem;
+  }
+
+  .about-card {
+    padding: 1.25rem;
+    gap: 1.4rem;
+    border-radius: 18px;
+  }
+
+  .owner-photo {
+    max-height: 290px;
+  }
+
+  .site-footer {
+    padding-top: 2.2rem;
+  }
+
+  .footer-grid {
+    gap: 1.4rem;
+    padding-bottom: 1.8rem;
+  }
+
+  /* Carrinho no celular */
+  .cart-panel {
+    width: 100vw;
+  }
+
+  .cart-header,
+  .cart-items,
+  .cart-checkout-area {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .card-open-pill {
+    display: none;
   }
 }

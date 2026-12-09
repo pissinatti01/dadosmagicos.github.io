@@ -1,4 +1,4 @@
-import { GAMES_CATALOG, RENTAL_PLANS, RENTAL_ADDONS } from "./games-data.js";
+import { GAMES_CATALOG } from "./games-data.js";
 import {
   initCustomerDb,
   getDbMode,
@@ -19,6 +19,8 @@ import {
 } from "./customer-db.js";
 
 const DELIVERY_FEE = 12;
+// Número oficial do WhatsApp da loja (somente dígitos: DDI + DDD + número)
+const STORE_WHATSAPP_NUMBER = "5511999999999";
 
 const state = {
   carouselIndex: 0,
@@ -30,10 +32,6 @@ const state = {
   cart: [],
   activeGame: null,
   activeMediaIndex: 0,
-  activePlanId: "fim_de_semana",
-  activeAddonId: "padrao",
-  activeStartDate: getTomorrowIso(),
-  activeQty: 1,
   activeInfoTab: "about",
   videoTimer: null,
   videoPlaying: false,
@@ -41,18 +39,8 @@ const state = {
   pendingCheckoutAfterAuth: false
 };
 
-function getTomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-function addDaysBr(isoDate, days) {
-  if (!isoDate) return "";
-  const [y, m, d] = isoDate.split("-").map(Number);
-  const dt = new Date(y, m - 1, d);
-  dt.setDate(dt.getDate() + days);
-  return dt.toLocaleDateString("pt-BR");
+function getTodayIso() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function formatBRL(value) {
@@ -80,12 +68,6 @@ function showToast(message, type = "info") {
   setTimeout(() => {
     toast.remove();
   }, 4200);
-}
-
-function computeUnitPrice(game, planId, addonId) {
-  const plan = RENTAL_PLANS.find((p) => p.id === planId) || RENTAL_PLANS[0];
-  const addon = RENTAL_ADDONS.find((a) => a.id === addonId) || RENTAL_ADDONS[0];
-  return Math.round((game.dailyPrice * plan.multiplier + addon.extraPrice) * 100) / 100;
 }
 
 function isFavorited(gameId) {
@@ -124,7 +106,7 @@ function renderCarousel() {
           </div>
           <div class="slide-price-row">
             <span class="slide-price">${formatBRL(game.dailyPrice)}</span>
-            <span class="slide-price-unit">/ diária • ou ${formatBRL(computeUnitPrice(game, "fim_de_semana", "padrao"))} no fim de semana</span>
+            <span class="slide-price-unit">/ diária • combine o período pelo WhatsApp</span>
           </div>
           <div class="slide-actions">
             <button type="button" class="btn btn-gold" data-open-game="${escapeHtml(game.id)}">
@@ -365,10 +347,6 @@ function openProductModal(gameId) {
   stopMockVideo();
   state.activeGame = game;
   state.activeMediaIndex = 0;
-  state.activePlanId = "fim_de_semana";
-  state.activeAddonId = "padrao";
-  state.activeStartDate = getTomorrowIso();
-  state.activeQty = 1;
   state.activeInfoTab = "about";
 
   document.getElementById("modal-breadcrumb").textContent = `Catálogo > ${game.category} > ${game.title}`;
@@ -384,12 +362,7 @@ function openProductModal(gameId) {
     <span class="spec-chip">🧠 ${escapeHtml(game.complexity)}</span>
   `;
 
-  document.getElementById("modal-start-date").value = state.activeStartDate;
-  document.getElementById("modal-start-date").min = new Date().toISOString().slice(0, 10);
-  document.getElementById("qty-value").textContent = "1";
-
   renderSheinGallery();
-  renderSheinSelectors();
   updateSheinPriceBox();
   renderSheinInfoTab();
   updateModalFavButton();
@@ -506,60 +479,14 @@ function toggleMockVideoPlayback() {
   }, 200);
 }
 
-function renderSheinSelectors() {
-  const game = state.activeGame;
-  const planWrap = document.getElementById("modal-plan-options");
-  const addonWrap = document.getElementById("modal-addon-options");
-
-  planWrap.innerHTML = RENTAL_PLANS.map((plan) => {
-    const price = Math.round(game.dailyPrice * plan.multiplier * 100) / 100;
-    return `
-      <button type="button" class="chip-option ${plan.id === state.activePlanId ? "active" : ""}" data-plan-id="${plan.id}">
-        ${escapeHtml(plan.label)} — ${formatBRL(price)}
-      </button>
-    `;
-  }).join("");
-
-  planWrap.querySelectorAll("[data-plan-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activePlanId = btn.dataset.planId;
-      renderSheinSelectors();
-      updateSheinPriceBox();
-    });
-  });
-
-  addonWrap.innerHTML = RENTAL_ADDONS.map(
-    (addon) => `
-      <button type="button" class="chip-option ${addon.id === state.activeAddonId ? "active" : ""}" data-addon-id="${addon.id}">
-        ${escapeHtml(addon.label)}
-      </button>
-    `
-  ).join("");
-
-  addonWrap.querySelectorAll("[data-addon-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeAddonId = btn.dataset.addonId;
-      renderSheinSelectors();
-      updateSheinPriceBox();
-    });
-  });
-}
-
 function updateSheinPriceBox() {
   const game = state.activeGame;
   if (!game) return;
-  const plan = RENTAL_PLANS.find((p) => p.id === state.activePlanId) || RENTAL_PLANS[0];
-  const unitPrice = computeUnitPrice(game, state.activePlanId, state.activeAddonId);
-  const total = unitPrice * state.activeQty;
 
-  document.getElementById("modal-price").textContent = formatBRL(total);
-  document.getElementById("modal-price-tag").textContent =
-    state.activeQty > 1 ? `(${state.activeQty}x • ${plan.shortLabel})` : `por ${plan.shortLabel}`;
-
-  const returnDate = addDaysBr(state.activeStartDate, plan.days);
-  document.getElementById("modal-return-note").textContent = returnDate
-    ? `Retirada em ${addDaysBr(state.activeStartDate, 0)} • Devolução prevista em ${returnDate}`
-    : "Escolha a data de retirada.";
+  document.getElementById("modal-price").textContent = formatBRL(game.dailyPrice);
+  document.getElementById("modal-price-tag").textContent = "por diária";
+  document.getElementById("modal-return-note").textContent =
+    "Adicione ao carrinho e combine o período, a retirada ou a entrega direto no WhatsApp.";
 }
 
 function renderSheinInfoTab() {
@@ -589,19 +516,17 @@ function updateModalFavButton() {
 async function handleAddToCart(openDrawerAfter = false) {
   const game = state.activeGame;
   if (!game) return;
-  const plan = RENTAL_PLANS.find((p) => p.id === state.activePlanId) || RENTAL_PLANS[0];
-  const unitPrice = computeUnitPrice(game, state.activePlanId, state.activeAddonId);
 
   try {
     state.cart = await upsertCartItem({
       gameId: game.id,
       gameTitle: game.title,
-      planId: plan.id,
-      planLabel: plan.label,
-      addonId: state.activeAddonId,
-      startDate: state.activeStartDate || getTomorrowIso(),
-      quantity: state.activeQty,
-      unitPrice
+      planId: "diaria",
+      planLabel: "A combinar no WhatsApp",
+      addonId: "padrao",
+      startDate: getTodayIso(),
+      quantity: 1,
+      unitPrice: game.dailyPrice
     });
     renderCart();
     showToast(`${game.title} adicionado ao seu carrinho!`, "success");
@@ -680,7 +605,6 @@ function renderCart() {
     .map((item) => {
       const game = GAMES_CATALOG.find((g) => g.id === item.gameId);
       const cover = game?.coverImage || "Pilar principal.jpeg";
-      const addonLabel = item.addonId === "kit_arcano" ? " • Com Kit Arcano" : "";
       const lineTotal = Number(item.unitPrice) * Number(item.quantity);
       return `
         <div class="cart-item">
@@ -688,8 +612,8 @@ function renderCart() {
           <div>
             <h4 class="cart-item-title">${escapeHtml(item.gameTitle)}</h4>
             <p class="cart-item-meta">
-              ${escapeHtml(item.planLabel)}${addonLabel}<br />
-              Retirada: ${escapeHtml(addDaysBr(item.startDate, 0))}
+              ${formatBRL(item.unitPrice)} / diária<br />
+              Período combinado no WhatsApp
             </p>
             <div class="cart-item-controls">
               <div class="cart-mini-qty">
@@ -750,13 +674,38 @@ function updateCartTotals() {
   return { deliveryMethod, grandTotal };
 }
 
+function buildWhatsAppOrderUrl({ orderId, customer, items, deliveryMethod, addressNote, grandTotal }) {
+  const name = customer.profile?.name || "Cliente";
+  const phone = customer.profile?.phone || "Não informado";
+  const deliveryText = deliveryMethod === "entrega" ? "Delivery Local" : "Retirar na Loja";
+  const lines = [
+    `Olá, *Dados Mágicos*! Gostaria de confirmar meu pedido de aluguel:`,
+    ``,
+    `*Pedido:* ${orderId}`,
+    `*Cliente:* ${name}`,
+    `*WhatsApp:* ${phone}`,
+    `*Recebimento:* ${deliveryText}`,
+    ...(addressNote.trim() ? [`*Observação:* ${addressNote.trim()}`] : []),
+    ``,
+    `*Jogos selecionados:*`,
+    ...items.map(
+      (it) =>
+        `• ${it.quantity}x ${it.gameTitle} (${formatBRL(Number(it.unitPrice) * Number(it.quantity))} / diária)`
+    ),
+    ``,
+    `*Total estimado (1 diária${deliveryMethod === "entrega" ? " + entrega" : ""}):* ${formatBRL(grandTotal)}`,
+    `Quero combinar os dias de aluguel e a data de retirada!`
+  ];
+  return `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 async function handleCheckoutSubmit() {
   const customer = getCurrentCustomer();
   if (!customer) {
     state.pendingCheckoutAfterAuth = true;
     closeCartDrawer();
     openAuthModal("register");
-    showToast("Crie seu cadastro ou faça login para concluir o aluguel no seu banco privado!", "info");
+    showToast("Crie seu cadastro ou faça login para concluir e ir para o WhatsApp!", "info");
     return;
   }
 
@@ -767,27 +716,41 @@ async function handleCheckoutSubmit() {
     return;
   }
 
+  const itemsSnapshot = [...state.cart];
   const btn = document.getElementById("checkout-submit-btn");
   btn.disabled = true;
-  btn.textContent = "Registrando reserva...";
+  btn.textContent = "Confirmando e abrindo WhatsApp...";
 
   try {
     const orderId = await placeCustomerOrder({
       deliveryMethod,
       addressNote,
-      items: state.cart,
+      items: itemsSnapshot,
       totalAmount: grandTotal
     });
+    const whatsappUrl = buildWhatsAppOrderUrl({
+      orderId,
+      customer,
+      items: itemsSnapshot,
+      deliveryMethod,
+      addressNote,
+      grandTotal
+    });
+
     state.cart = await getCustomerCart();
     renderCart();
     closeCartDrawer();
-    showToast(`Reserva ${orderId} salva com sucesso na sua conta!`, "success");
-    openAuthModal("orders");
+    showToast(`Pedido ${orderId} salvo! Redirecionando para o WhatsApp...`, "success");
+
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.assign(whatsappUrl);
+    }
   } catch (err) {
-    showToast(err.message || "Erro ao finalizar reserva.", "error");
+    showToast(err.message || "Erro ao confirmar pedido.", "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Finalizar Reserva no Meu Banco";
+    btn.textContent = "Confirmar Carrinho no WhatsApp";
   }
 }
 
@@ -990,20 +953,6 @@ function bindGlobalEvents() {
   document.getElementById("product-modal-close").addEventListener("click", closeProductModal);
   document.getElementById("product-modal").addEventListener("click", (e) => {
     if (e.target.id === "product-modal") closeProductModal();
-  });
-  document.getElementById("modal-start-date").addEventListener("change", (e) => {
-    state.activeStartDate = e.target.value;
-    updateSheinPriceBox();
-  });
-  document.getElementById("qty-minus").addEventListener("click", () => {
-    state.activeQty = Math.max(1, state.activeQty - 1);
-    document.getElementById("qty-value").textContent = String(state.activeQty);
-    updateSheinPriceBox();
-  });
-  document.getElementById("qty-plus").addEventListener("click", () => {
-    state.activeQty = Math.min(10, state.activeQty + 1);
-    document.getElementById("qty-value").textContent = String(state.activeQty);
-    updateSheinPriceBox();
   });
   document.getElementById("modal-add-cart").addEventListener("click", () => handleAddToCart(false));
   document.getElementById("modal-rent-now").addEventListener("click", () => handleAddToCart(true));

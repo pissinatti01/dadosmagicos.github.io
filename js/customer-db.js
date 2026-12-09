@@ -548,11 +548,11 @@ export async function placeCustomerOrder({ deliveryMethod, addressNote, items, t
   const safeAddressNote = sanitizeText(addressNote || "", 200);
   const itemsSummary = items.slice(0, 25).map((item) =>
     sanitizeText(
-      `${item.gameTitle} | ${item.planLabel} | Qtd: ${item.quantity} | Retirada: ${item.startDate} | R$ ${(
+      `${item.gameTitle} | Qtd: ${item.quantity} | Diária: R$ ${(
         item.unitPrice * item.quantity
       )
         .toFixed(2)
-        .replace(".", ",")}`,
+        .replace(".", ",")} (a combinar no WhatsApp)`,
       180
     )
   );
